@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fixed green colour scheme (RGB channels): accent, accent-dark, accent-soft, page background, alternate section background, second gradient colour */
+:root { --accent: 5 150 105; --accent-dark: 4 120 87; --accent-soft: 236 253 245; --page: 247 254 251; --alt: 236 253 245; --accent2: 13 148 136; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: rgb(var(--page));
+  background-image:
+    radial-gradient(55rem 38rem at 8% -8%, rgb(var(--accent) / 0.16), transparent 62%),
+    radial-gradient(48rem 34rem at 100% 18%, rgb(var(--accent2) / 0.16), transparent 62%),
+    radial-gradient(40rem 30rem at 30% 105%, rgb(var(--accent) / 0.10), transparent 62%),
+    radial-gradient(rgb(var(--accent) / 0.14) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+  background-attachment: fixed;
+  transition: background-color 0.4s ease;
+}
+h1, h2, h3, h4 { font-family: "Inter", system-ui, sans-serif; letter-spacing: -0.025em; }
+::selection { background: rgb(var(--accent) / 0.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
