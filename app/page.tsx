@@ -33,6 +33,8 @@ const projects = [
   { t: "Bakery Website", shot: "/projects/bakery.jpg", c: "Frontend", d: "Responsive bakery website built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/Bakery-Website", live: "https://deepakrajraj008-spec.github.io/Bakery-Website/" },
   { t: "Calculator", shot: "/projects/calculator.jpg", c: "Frontend", d: "Calculator web app built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/My-Projects", live: "https://deepakrajraj008-spec.github.io/My-Projects/" },
   { t: "Games", shot: "/projects/games.jpg", c: "Frontend", d: "Browser games built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/Games", live: "https://deepakrajraj008-spec.github.io/Games/" },
+  { t: "Image Resizer", shot: imageResizerShot, c: "Frontend", d: "Resizes your photos right in the browser.", tags: web, gh: "https://github.com/deepakrajraj008-spec/Image-Resizer", live: "https://image-resizer-chi-two.vercel.app/" },
+
 ];
 
 const timeline = {
