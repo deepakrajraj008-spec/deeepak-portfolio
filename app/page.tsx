@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Github, Linkedin, Mail, Phone, MapPin, ArrowUp, Download, ExternalLink,
-  Send, Briefcase, GraduationCap, Code2, Rocket, Layers, Terminal,
+  Send, Briefcase, GraduationCap, Code2, Rocket, Layers, Terminal, Sun, Moon,
 } from "lucide-react";
 
 // ---------- EDIT YOUR DETAILS HERE ----------
@@ -117,6 +117,23 @@ export default function Portfolio() {
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("top");
   const [typed, setTyped] = useState("");
+  const [theme, setTheme] = useState("light");
+  const [color, setColor] = useState("emerald");
+  useEffect(() => {
+    const root = document.documentElement;
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+    setColor(root.dataset.color || "emerald");
+  }, []);
+  const applyTheme = (next: "light" | "dark") => {
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("portfolio-theme", next);
+    setTheme(next);
+  };
+  const applyColor = (next: string) => {
+    document.documentElement.dataset.color = next;
+    localStorage.setItem("portfolio-color", next);
+    setColor(next);
+  };
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement;
@@ -162,7 +179,32 @@ export default function Portfolio() {
           <div className="hidden gap-7 text-sm text-gray-600 lg:flex">
             {nav.map((n) => <button key={n} onClick={() => go(idFor(n))} className={`transition hover:text-accent ${active === idFor(n) ? "font-semibold text-accent" : ""}`}>{n}</button>)}
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-1 rounded-full border border-[#E5E7EB] bg-white p-1 sm:flex" aria-label="Choose accent color" role="group">
+              {[
+                ["emerald", "bg-emerald-600"],
+                ["blue", "bg-blue-600"],
+                ["violet", "bg-violet-600"],
+                ["rose", "bg-rose-600"],
+              ].map(([name, classes]) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => applyColor(name)}
+                  aria-label={`${name} accent`}
+                  aria-pressed={color === name}
+                  className={`h-5 w-5 rounded-full ${classes} transition ${color === name ? "ring-2 ring-accent ring-offset-2" : "opacity-70 hover:opacity-100"}`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => applyTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              className="grid h-9 w-9 place-items-center rounded-full border border-[#E5E7EB] bg-white text-gray-600 transition hover:border-accent hover:text-accent"
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
             <button onClick={() => go("contact")} className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition hover:bg-accent-dark hover:shadow-md">Hire Me</button>
           </div>
         </nav>

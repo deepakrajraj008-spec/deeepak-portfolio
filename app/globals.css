@@ -5,6 +5,41 @@
 /* Fixed green colour scheme (RGB channels): accent, accent-dark, accent-soft, page background, alternate section background, second gradient colour */
 :root { --accent: 5 150 105; --accent-dark: 4 120 87; --accent-soft: 236 253 245; --page: 247 254 251; --alt: 236 253 245; --accent2: 13 148 136; }
 
+html[data-color="blue"] {
+  --accent: 37 99 235;
+  --accent-dark: 29 78 216;
+  --accent-soft: 239 246 255;
+  --accent2: 14 165 233;
+}
+html[data-color="violet"] {
+  --accent: 124 58 237;
+  --accent-dark: 109 40 217;
+  --accent-soft: 245 243 255;
+  --accent2: 168 85 247;
+}
+html[data-color="rose"] {
+  --accent: 225 29 72;
+  --accent-dark: 190 18 60;
+  --accent-soft: 255 241 242;
+  --accent2: 244 63 94;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: 8 20 38;
+  --alt: 12 28 49;
+  --accent-soft: 18 46 72;
+}
+html[data-theme="dark"][data-color="emerald"] {
+  --accent: 16 185 129;
+  --accent-dark: 5 150 105;
+  --accent2: 20 184 166;
+  --accent-soft: 12 55 48;
+}
+html[data-theme="dark"][data-color="blue"] { --accent-soft: 23 45 82; }
+html[data-theme="dark"][data-color="violet"] { --accent-soft: 50 38 82; }
+html[data-theme="dark"][data-color="rose"] { --accent-soft: 69 35 49; }
+
 html { scroll-behavior: smooth; }
 body {
   font-family: "Inter", system-ui, sans-serif;
@@ -23,4 +58,29 @@ h1, h2, h3, h4 { font-family: "Inter", system-ui, sans-serif; letter-spacing: -0
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: rgb(16 34 59);
+}
+html[data-theme="dark"] .bg-page\/90 {
+  background-color: rgb(8 20 38 / 0.92);
+}
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-700 {
+  color: rgb(229 238 252);
+}
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500 {
+  color: rgb(167 184 210);
+}
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-\[\#E5E7EB\] {
+  border-color: rgb(41 65 95);
+}
+html[data-theme="dark"] .bg-alt\/60 {
+  background-color: rgb(var(--alt) / 0.72);
+}
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgb(12 55 48);
 }
