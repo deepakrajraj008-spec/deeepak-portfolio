@@ -33,7 +33,7 @@ const projects = [
   { t: "Bakery Website", shot: "/projects/bakery.jpg", c: "Frontend", d: "Responsive bakery website built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/Bakery-Website", live: "https://deepakrajraj008-spec.github.io/Bakery-Website/" },
   { t: "Calculator", shot: "/projects/calculator.jpg", c: "Frontend", d: "Calculator web app built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/My-Projects", live: "https://deepakrajraj008-spec.github.io/My-Projects/" },
   { t: "Games", shot: "/projects/games.jpg", c: "Frontend", d: "Browser games built with HTML, CSS and JavaScript.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/Games", live: "https://deepakrajraj008-spec.github.io/Games/" },
-  { t: "Image Resizer", shot: imageResizerShot, c: "Frontend", d: "Resizes your photos right in the browser.", tags: web, gh: "https://github.com/deepakrajraj008-spec/Image-Resizer", live: "https://image-resizer-chi-two.vercel.app/" },
+  { t: "Image Resizer", shot: "/projects/Resizer.jpeg", c: "Frontend", d: "Resizes and downloads images directly in the browser.", tags: ["HTML", "CSS", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/Image-Resizer", live: "https://image-resizer-chi-two.vercel.app/" },
 
 ];
 
@@ -206,7 +206,7 @@ export default function Portfolio() {
           <div>
             <p className="leading-7 text-gray-600">I&apos;m a second-year B.Tech student at SR Institute of Management and Technology (AKTU), Lucknow. I enjoy building web pages with HTML, CSS and JavaScript, and I&apos;m learning Python and C. Right now I&apos;m building an AI face attendance system with Python, Flask and OpenCV.</p>
             <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[["5", "Projects"], ["5", "Live demos"], ["2nd", "Year B.Tech"], ["4", "Languages"]].map(([n, l]) => (
+              {[["6", "Projects"], ["6", "Live demos"], ["2nd", "Year B.Tech"], ["4", "Languages"]].map(([n, l]) => (
                 <div key={l} className={`${card} p-4 text-center`}><div className="text-2xl font-bold text-accent">{n}</div><div className="text-xs text-gray-500">{l}</div></div>
               ))}
             </div>
