@@ -19,17 +19,18 @@ GRAY = colors.HexColor("#5C6473")
 
 
 projects = [
-    ("AI Face Attendance", "Python, Flask, OpenCV", "AI-powered attendance app that detects and recognises faces in real time and automates attendance logging.", "github.com/deepakrajraj008-spec/automated-face-attandance-pro"),
-    ("ID Card Generator", "HTML, CSS, JavaScript", "Creates a polished ID card from entered details directly in the browser.", "github.com/deepakrajraj008-spec/ID-Card-Generator"),
-    ("Bakery Website", "HTML, CSS, JavaScript", "Responsive bakery website with a clean, modern interface.", "github.com/deepakrajraj008-spec/Bakery-Website"),
-    ("Calculator", "HTML, CSS, JavaScript", "Browser-based calculator with a responsive interface.", "github.com/deepakrajraj008-spec/CALCULATOR"),
-    ("Games", "HTML, CSS, JavaScript", "Collection of browser games built with JavaScript.", "github.com/deepakrajraj008-spec/Games"),
-    ("Image Resizer", "HTML, CSS, JavaScript", "Resizes and downloads images directly in the browser.", "github.com/deepakrajraj008-spec/Image-Resizer"),
-    ("Data Visualizer", "Python, Flask, SQLite, JavaScript", "Transforms academic and raw data into clear, interactive charts.", "github.com/deepakrajraj008-spec/Data-Visualizer"),
-    ("NoteFlix", "React, Firebase, Vercel", "Student resource library for organising and sharing study files.", "github.com/deepakrajraj008-spec/noteflix"),
-    ("Crop Price Forecasting", "HTML, JavaScript, API", "Explores mandi price information for crops across states.", "github.com/deepakrajraj008-spec/Crop-Price-Forcasting"),
-    ("Smart PDF Maker", "Python, Flask, HTML, JavaScript", "Web tool for creating and managing PDF documents.", "github.com/deepakrajraj008-spec/smart-pdf-maker-"),
-    ("Video Clipper", "Python, FFmpeg, Shell", "Cuts long videos into short vertical or custom clips with headings and thumbnails.", "github.com/deepakrajraj008-spec/VIDEO-CLIPPER"),
+    ("Portfolio Website", "Next.js, React, Tailwind CSS", "Responsive personal portfolio showcasing skills, education and software projects.", "https://github.com/deepakrajraj008-spec/deeepak-portfolio", "https://deeepak-porfolio.vercel.app"),
+    ("AI Face Attendance", "Python, Flask, OpenCV", "AI-powered attendance app that detects and recognises faces in real time and automates attendance logging.", "https://github.com/deepakrajraj008-spec/automated-face-attandance-pro", "https://automated-face-attandance-pro.onrender.com/"),
+    ("ID Card Generator", "HTML, CSS, JavaScript", "Creates a polished ID card from entered details directly in the browser.", "https://github.com/deepakrajraj008-spec/ID-Card-Generator", "https://deepakrajraj008-spec.github.io/ID-Card-Generator/"),
+    ("Bakery Website", "HTML, CSS, JavaScript", "Responsive bakery website with a clean, modern interface.", "https://github.com/deepakrajraj008-spec/Bakery-Website", "https://deeepak-portfolio-bws7.vercel.app"),
+    ("Calculator", "HTML, CSS, JavaScript", "Browser-based calculator with a responsive interface.", "https://github.com/deepakrajraj008-spec/CALCULATOR", "https://deepakrajraj008-spec.github.io/CALCULATOR/"),
+    ("Games", "HTML, CSS, JavaScript", "Collection of browser games built with JavaScript.", "https://github.com/deepakrajraj008-spec/Games", "https://deepakrajraj008-spec.github.io/Games/"),
+    ("Image Resizer", "HTML, CSS, JavaScript", "Resizes and downloads images directly in the browser.", "https://github.com/deepakrajraj008-spec/Image-Resizer", "https://image-resizer-chi-two.vercel.app"),
+    ("Data Visualizer", "Python, Flask, SQLite, JavaScript", "Transforms academic and raw data into clear, interactive charts.", "https://github.com/deepakrajraj008-spec/Data-Visualizer", "https://data-visualizer-teal.vercel.app"),
+    ("NoteFlix", "React, Firebase, Vercel", "Student resource library for organising and sharing study files.", "https://github.com/deepakrajraj008-spec/noteflix", "https://noteflix-delta.vercel.app"),
+    ("Crop Price Forecasting", "HTML, JavaScript, API", "Explores mandi price information for crops across states.", "https://github.com/deepakrajraj008-spec/Crop-Price-Forcasting", "https://crop-price-forcasting.vercel.app"),
+    ("Smart PDF Maker", "Python, Flask, HTML, JavaScript", "Web tool for creating and managing PDF documents.", "https://github.com/deepakrajraj008-spec/smart-pdf-maker-", "https://smart-pdf-maker.onrender.com/"),
+    ("Video Clipper", "Python, FFmpeg, Shell", "Cuts long videos into short vertical or custom clips with headings and thumbnails.", "https://github.com/deepakrajraj008-spec/VIDEO-CLIPPER", ""),
 ]
 
 
@@ -59,7 +60,7 @@ def fit_height(p, width):
     return h
 
 
-def draw_project(c, name, tech, description, link, y):
+def draw_project(c, name, tech, description, github_link, live_link, y):
     left = 15 * mm
     right = W - 15 * mm
     width = right - left
@@ -79,9 +80,15 @@ def draw_project(c, name, tech, description, link, y):
     desc.drawOn(c, left + 3 * mm, y - 15.5 * mm)
 
     c.setFillColor(GREEN)
-    c.setFont("Helvetica", 7)
-    c.drawRightString(right - 3 * mm, y - 3.5 * mm, "GitHub")
-    c.linkURL("https://" + link, (right - 22 * mm, y - 5.5 * mm, right - 3 * mm, y - 2 * mm), relative=1)
+    c.setFont("Helvetica-Bold", 7)
+    github_x = right - 3 * mm - stringWidth("GitHub", "Helvetica-Bold", 7)
+    c.drawString(github_x, y - 3.5 * mm, "GitHub")
+    c.linkURL(github_link, (github_x - 1 * mm, y - 5 * mm, right - 2 * mm, y - 1 * mm), relative=1)
+
+    if live_link:
+        live_x = github_x - 35 * mm
+        c.drawString(live_x, y - 3.5 * mm, "Live Demo")
+        c.linkURL(live_link, (live_x - 1 * mm, y - 5 * mm, live_x + 18 * mm, y - 1 * mm), relative=1)
 
     return y - 21 * mm
 
@@ -151,7 +158,7 @@ def main():
 
     y -= 3 * mm
     y = draw_section(c, "Projects", y)
-    for project in projects[:5]:
+    for project in projects[:6]:
         y = draw_project(c, *project, y)
 
     c.showPage()
@@ -168,7 +175,7 @@ def main():
 
     y = H - 33 * mm
     y = draw_section(c, "Projects (continued)", y)
-    for project in projects[5:]:
+    for project in projects[6:]:
         y = draw_project(c, *project, y)
 
     y -= 3 * mm
