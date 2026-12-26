@@ -38,7 +38,7 @@ const projects = [
   { t: "NoteFlix", shot: "/projects/noteflix.png", c: "Full Stack", d: "A student resource library for organizing and sharing study files.", tags: ["React", "Firebase", "Vercel"], gh: "https://github.com/deepakrajraj008-spec/noteflix", live: "https://noteflix-delta.vercel.app" },
   { t: "Crop Price Forecasting", c: "Frontend", d: "Predictive crop price interface that helps users explore mandi price information for different crops and states.", tags: ["HTML", "JavaScript", "API"], gh: "https://github.com/deepakrajraj008-spec/Crop-Price-Forcasting", live: "https://crop-price-forcasting.vercel.app" },
   { t: "Smart PDF Maker", c: "Full Stack", d: "Web tool for creating and managing PDF documents with a lightweight Python and Flask backend.", tags: ["Python", "Flask", "HTML", "JavaScript"], gh: "https://github.com/deepakrajraj008-spec/smart-pdf-maker-", live: "https://smart-pdf-maker.onrender.com/" },
-  { t: "Video Clipper", c: "Backend", d: "FFmpeg-based tool that cuts long videos into 9:16, 1:1 or custom clips and adds headings and thumbnails.", tags: ["Python", "FFmpeg", "Shell"], gh: "https://github.com/deepakrajraj008-spec/VIDEO-CLIPPER", live: "" },
+  { t: "Video Clipper", shot: "/projects/video-clipper.svg", c: "Backend", d: "FFmpeg-based tool that cuts long videos into 9:16, 1:1 or custom clips and adds headings and thumbnails.", tags: ["Python", "FFmpeg", "Shell"], gh: "https://github.com/deepakrajraj008-spec/VIDEO-CLIPPER", live: "https://video-clipper-3qfd.onrender.com/" },
 ];
 
 const timeline = {
@@ -252,7 +252,7 @@ export default function Portfolio() {
           <div>
             <p className="leading-7 text-gray-600">I&apos;m a second-year B.Tech student at SR Institute of Management and Technology (AKTU), Lucknow. I enjoy building web pages with HTML, CSS and JavaScript, and I&apos;m learning Python and C. Right now I&apos;m building an AI face attendance system with Python, Flask and OpenCV.</p>
             <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[["11", "Projects"], ["10", "Live demos"], ["2nd", "Year B.Tech"], ["4", "Languages"]].map(([n, l]) => (
+              {[["12", "Projects"], ["11", "Live demos"], ["2nd", "Year B.Tech"], ["4", "Languages"]].map(([n, l]) => (
                 <div key={l} className={`${card} p-4 text-center`}><div className="text-2xl font-bold text-accent">{n}</div><div className="text-xs text-gray-500">{l}</div></div>
               ))}
             </div>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#30343d"/>
+      <stop offset=".55" stop-color="#20242b"/>
+      <stop offset="1" stop-color="#171a20"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#20242a"/>
+      <stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <radialGradient id="ring" cx=".5" cy=".45" r=".5">
+      <stop offset=".68" stop-color="#f3f5f7"/>
+      <stop offset=".69" stop-color="#e9edf1"/>
+      <stop offset=".78" stop-color="#d5dce2"/>
+      <stop offset=".79" stop-color="#5e6670"/>
+      <stop offset=".86" stop-color="#11151a"/>
+      <stop offset=".9" stop-color="#4eb2ff"/>
+      <stop offset="1" stop-color="#0d75ff"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="310" cy="394" rx="255" ry="24" fill="#050609" opacity=".28"/>
+  <g transform="translate(0 8)">
+    <path d="M38 155h520v28H38z" fill="#17191e"/>
+    <path d="M54 183h506l-10 168H54z" fill="url(#body)" stroke="#090b0e" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M54 183h506v18H54z" fill="#343842"/>
+    <path d="M54 183 108 145h452l-10 38z" fill="#111318" stroke="#08090b" stroke-width="8"/>
+
+    <g transform="skewX(-20)">
+      <rect x="55" y="144" width="95" height="38" fill="#eceff1"/>
+      <rect x="183" y="144" width="95" height="38" fill="#eceff1"/>
+      <rect x="311" y="144" width="95" height="38" fill="#eceff1"/>
+      <rect x="439" y="144" width="95" height="38" fill="#eceff1"/>
+    </g>
+    <g fill="#090b0e" transform="skewX(-20)">
+      <path d="M150 144h95v38h-95z"/>
+      <path d="M278 144h95v38h-95z"/>
+      <path d="M406 144h95v38h-95z"/>
+      <path d="M534 144h95v38h-95z"/>
+    </g>
+
+    <g transform="rotate(-14 70 146)">
+      <rect x="64" y="20" width="500" height="126" rx="7" fill="url(#top)" stroke="#090b0e" stroke-width="8"/>
+      <g transform="skewX(-22)">
+        <rect x="92" y="28" width="110" height="46" fill="#edf0f1"/>
+        <rect x="218" y="28" width="110" height="46" fill="#edf0f1"/>
+        <rect x="344" y="28" width="110" height="46" fill="#edf0f1"/>
+        <rect x="470" y="28" width="110" height="46" fill="#edf0f1"/>
+      </g>
+      <g fill="#0a0c0e" transform="skewX(-22)">
+        <rect x="202" y="28" width="110" height="46"/>
+        <rect x="328" y="28" width="110" height="46"/>
+        <rect x="454" y="28" width="110" height="46"/>
+        <rect x="580" y="28" width="110" height="46"/>
+      </g>
+      <circle cx="76" cy="42" r="8" fill="#adb5bd"/>
+      <circle cx="76" cy="128" r="8" fill="#adb5bd"/>
+    </g>
+
+    <circle cx="316" cy="278" r="112" fill="#11151a" stroke="#080a0d" stroke-width="8"/>
+    <circle cx="316" cy="278" r="96" fill="url(#ring)"/>
+    <circle cx="316" cy="278" r="77" fill="#edf1f4" opacity=".94"/>
+    <circle cx="316" cy="278" r="68" fill="#f7fafb" opacity=".72"/>
+    <path d="m296 221 92 57-92 57z" fill="#4aa7e8"/>
+  </g>
+</svg>
